@@ -1,0 +1,599 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Yoshitaka Asagami | Portfolio draft</title>
+<style>body{font:1rem/1.55 system-ui,sans-serif;color:#222;background:#fff;margin:0}main{max-width:76rem;margin:auto;padding:1.25rem}nav ul{display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;padding:0;list-style:none}section{border-top:1px solid #ccc;margin-block:2rem}h2{margin-bottom:.3rem}h3{font-size:1.05rem;margin:0}p{margin:.45rem 0}.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;margin-top:1rem}article{border:1px solid #ccc;padding:.8rem;min-width:0}figure{margin:.65rem 0}th,td{padding:.25rem .4rem;text-align:left;border-bottom:1px solid #ccc}table{font-size:.85rem}img,video{display:block;width:auto;max-width:100%;height:auto;max-height:22rem;object-fit:contain}small{color:#545454}a{overflow-wrap:anywhere}</style></head><body><main>
+<h1>Yoshitaka Asagami | Portfolio draft</h1>
+<p>Visual candidates, project context, and source links for review.</p>
+<nav aria-label="Projects"><ul>
+<li><a href="#lhre">Longhorn Racing Electric</a></li>
+<li><a href="#crazyflie">Crazyflie vision and flight</a></li>
+<li><a href="#logic">Logic Gate Simulator</a></li>
+<li><a href="#particles">ParticleSim</a></li>
+<li><a href="#awards">Competitive programming and honors</a></li>
+<li><a href="#hpe">HPE power-supply diagnostics</a></li>
+<li><a href="#views">Editable Views and coding-agent evaluations</a></li>
+<li><a href="#other">Other project candidates</a></li>
+</ul></nav>
+<section id="lhre"><h2>Longhorn Racing Electric</h2><p>ROS 2 autonomy, Gazebo simulation, LiDAR perception and state estimation.</p><div class="items">
+<article><h3>LiDAR-sampling regression at a cone</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-24-pr133-integration/figures/seed2-comparison.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-24-pr133-integration/figures/seed2-comparison.png" alt="LiDAR-sampling regression at a cone"></a></figure>
+<p>Simulated seed-2 paths compare the original sampling grid, the replacement grid that contacted a cone and the vendor-pattern caster. The regression led to reverting the replacement grid.</p>
+<p><small>Simulation</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-10-24-pr133-integration/README.md">View source</a></p>
+</article>
+<article><h3>Native IMU noise and pose error</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-11-08-native-imu/figures/position-error.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-11-08-native-imu/figures/position-error.png" alt="Native IMU noise and pose error"></a></figure>
+<p>Matched Gazebo runs show how introducing native simulated IMU noise changes the existing EKF’s position error.</p>
+<p><small>Simulation</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-11-08-native-imu/README.md">View source</a></p>
+</article>
+<article><h3>Distorted cone map while stationary</h3>
+<figure><a href="media/lhre-stationary-local-map.jpg"><img loading="lazy" decoding="async" src="media/lhre-stationary-local-map.jpg" alt="Distorted cone map while stationary"></a></figure>
+<p>The same recorded simulator clouds are registered using estimated poses and physics poses. The comparison shows how pose drift changes the accumulated cone map.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Why the controller thought it was centered</h3>
+<figure><a href="media/lhre-cone-path-local-view.jpg"><img loading="lazy" decoding="async" src="media/lhre-cone-path-local-view.jpg" alt="Why the controller thought it was centered"></a></figure>
+<p>A frame before simulated contact overlays the live estimated path and a reconstruction using physics poses.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Cone-map and path error</h3>
+<figure><a href="media/lhre-cone-path-errors.jpg"><img loading="lazy" decoding="async" src="media/lhre-cone-path-errors.jpg" alt="Cone-map and path error"></a></figure>
+<p>Companion measures quantify the differences between the controller’s local view and simulator reference.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Stationary pose and map timeline</h3>
+<figure><a href="media/lhre-stationary-timeseries.jpg"><img loading="lazy" decoding="async" src="media/lhre-stationary-timeseries.jpg" alt="Stationary pose and map timeline"></a></figure>
+<p>A simulated stationary segment shows pose error and comparison controls over time.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>IMU pulse response</h3>
+<figure><a href="media/lhre-acceleration-path.jpg"><img loading="lazy" decoding="async" src="media/lhre-acceleration-path.jpg" alt="IMU pulse response"></a></figure>
+<p>Recorded native IMU pulses and the acceleration integration in a controlled simulator experiment.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Fixed-input motion cases</h3>
+<figure><a href="media/lhre-force-fix.jpg"><img loading="lazy" decoding="async" src="media/lhre-force-fix.jpg" alt="Fixed-input motion cases"></a></figure>
+<p>Acceleration, braking and turning recordings from the simulator provide repeatable motion fixtures.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>False motion after stopping</h3>
+<figure><a href="media/lhre-false-motion.jpg"><img loading="lazy" decoding="async" src="media/lhre-false-motion.jpg" alt="False motion after stopping"></a></figure>
+<p>The simulated car stops while the estimator continues reporting motion.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Controlled noisy stop</h3>
+<figure><a href="media/lhre-hz1000-final.jpg"><img loading="lazy" decoding="async" src="media/lhre-hz1000-final.jpg" alt="Controlled noisy stop"></a></figure>
+<p>The final stop comparison uses native simulated high-rate IMU data.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Equal-route GNSS comparison</h3>
+<figure><a href="media/lhre-gnss-comparison.jpg"><img loading="lazy" decoding="async" src="media/lhre-gnss-comparison.jpg" alt="Equal-route GNSS comparison"></a></figure>
+<p>Position and heading comparison on equal simulated routes under the documented GNSS configurations.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Heading jumps and offline controls</h3>
+<figure><a href="media/lhre-heading-attribution.jpg"><img loading="lazy" decoding="async" src="media/lhre-heading-attribution.jpg" alt="Heading jumps and offline controls"></a></figure>
+<p>Diagnostic comparison examines heading jumps and checks alternative explanations on held-out replay data.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Heading recovery trade-off</h3>
+<figure><a href="media/lhre-heading-policy-comparison.jpg"><img loading="lazy" decoding="async" src="media/lhre-heading-policy-comparison.jpg" alt="Heading recovery trade-off"></a></figure>
+<p>The comparison examines stationary precision and recovery from uncertain initial heading.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Gyro-heading experiment</h3>
+<figure><a href="media/lhre-live-gyro-heading.jpg"><img loading="lazy" decoding="async" src="media/lhre-live-gyro-heading.jpg" alt="Gyro-heading experiment"></a></figure>
+<p>Experimental simulated gyro heading behavior and remaining position error.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Pose jitter while moving</h3>
+<figure><a href="media/lhre-moving-jitter-comparison.jpg"><img loading="lazy" decoding="async" src="media/lhre-moving-jitter-comparison.jpg" alt="Pose jitter while moving"></a></figure>
+<p>Compares moving correction components and position accuracy.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>LiDAR relative motion and rejection</h3>
+<figure><a href="media/lhre-mid360-relative-motion.jpg"><img loading="lazy" decoding="async" src="media/lhre-mid360-relative-motion.jpg" alt="LiDAR relative motion and rejection"></a></figure>
+<p>Shows accepted and rejected intervals while estimating relative motion from simulated Mid-360 scans.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Impact of offline LiDAR fusion</h3>
+<figure><a href="media/lhre-mid360-fusion-impact.jpg"><img loading="lazy" decoding="async" src="media/lhre-mid360-fusion-impact.jpg" alt="Impact of offline LiDAR fusion"></a></figure>
+<p>The replay shows longitudinal benefit alongside remaining lateral jumps.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Mid-360 scan alignment</h3>
+<figure><a href="media/lhre-mid360-scan-alignment.jpg"><img loading="lazy" decoding="async" src="media/lhre-mid360-scan-alignment.jpg" alt="Mid-360 scan alignment"></a></figure>
+<p>Diagnostic view of alignment between simulated LiDAR scans.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Submap and GPS alignment</h3>
+<figure><a href="media/lhre-submap-alignment-comparison.jpg"><img loading="lazy" decoding="async" src="media/lhre-submap-alignment-comparison.jpg" alt="Submap and GPS alignment"></a></figure>
+<p>Offline comparison of submap-based alignment and GPS alignment.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Gradual global alignment</h3>
+<figure><a href="media/lhre-gradual-alignment-comparison.jpg"><img loading="lazy" decoding="async" src="media/lhre-gradual-alignment-comparison.jpg" alt="Gradual global alignment"></a></figure>
+<p>Compares experimental alignment policies on recorded simulator inputs.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Startup-heading policies</h3>
+<figure><a href="media/lhre-startup-heading-comparison.jpg"><img loading="lazy" decoding="async" src="media/lhre-startup-heading-comparison.jpg" alt="Startup-heading policies"></a></figure>
+<p>Replay compares policy behavior with different initial heading errors.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Local EKF comparison</h3>
+<figure><a href="media/lhre-local-ekf-comparison.jpg"><img loading="lazy" decoding="async" src="media/lhre-local-ekf-comparison.jpg" alt="Local EKF comparison"></a></figure>
+<p>An offline local filter study evaluates errors and sideways jumps under shared simulated inputs.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Direct sensor-fusion trade-offs</h3>
+<figure><a href="media/lhre-joint-ekf-comparison.jpg"><img loading="lazy" decoding="async" src="media/lhre-joint-ekf-comparison.jpg" alt="Direct sensor-fusion trade-offs"></a></figure>
+<p>The offline direct IMU/LiDAR/GPS filter increases jumpiness in the reported comparison. Panels show position and heading effects.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>GPS-rate experiment</h3>
+<figure><a href="media/lhre-gps-rate-comparison.jpg"><img loading="lazy" decoding="async" src="media/lhre-gps-rate-comparison.jpg" alt="GPS-rate experiment"></a></figure>
+<p>Recorded simulation replay compares estimator behavior at different GPS update rates.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Smoother pose output and accuracy</h3>
+<figure><a href="media/lhre-output-prediction-comparison.jpg"><img loading="lazy" decoding="async" src="media/lhre-output-prediction-comparison.jpg" alt="Smoother pose output and accuracy"></a></figure>
+<p>The replay compares output smoothness, accuracy regressions and tracking disagreement.</p>
+<p><small>Simulation</small></p>
+</article>
+<article><h3>Physical LiDAR point cloud around a cone</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/cone_05m_level_overview.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/cone_05m_level_overview.png" alt="Physical LiDAR point cloud around a cone"></a></figure>
+<p>This team bench test shows the returns around a real cone at approximately 5 m.</p>
+<p><small>Team hardware test</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-10-04-mid360-acceptance/README.md">View source</a></p>
+</article>
+<article><h3>Near cone silhouette</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/cone_05m_level_silhouette.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/cone_05m_level_silhouette.png" alt="Near cone silhouette"></a></figure>
+<p>An isolated cluster from a near-range real Mid-360 test.</p>
+<p><small>Team hardware test</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-10-04-mid360-acceptance/README.md">View source</a></p>
+</article>
+<article><h3>Repeat near cone silhouette</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/cone_05m_level_try1_silhouette.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/cone_05m_level_try1_silhouette.png" alt="Repeat near cone silhouette"></a></figure>
+<p>Another run shows how the near cone appears in the physical point cloud.</p>
+<p><small>Team hardware test</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-10-04-mid360-acceptance/README.md">View source</a></p>
+</article>
+<article><h3>Small cone near range</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/small_5p08m_level_silhouette.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/small_5p08m_level_silhouette.png" alt="Small cone near range"></a></figure>
+<p>The isolated physical LiDAR return for a small cone around 5 m.</p>
+<p><small>Team hardware test</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-10-04-mid360-acceptance/README.md">View source</a></p>
+</article>
+<article><h3>Small cone middle range</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/small_10p16m_level_silhouette.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/small_10p16m_level_silhouette.png" alt="Small cone middle range"></a></figure>
+<p>The isolated physical LiDAR return for a small cone around 10 m.</p>
+<p><small>Team hardware test</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-10-04-mid360-acceptance/README.md">View source</a></p>
+</article>
+<article><h3>Outdoor small-cone repeat</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/small_out_10p16m_level_run2_silhouette.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/small_out_10p16m_level_run2_silhouette.png" alt="Outdoor small-cone repeat"></a></figure>
+<p>An outdoor run at approximately 10 m shows the sparse return on the cone.</p>
+<p><small>Team hardware test</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-10-04-mid360-acceptance/README.md">View source</a></p>
+</article>
+<article><h3>Outdoor cone at longer range</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/small_out_15p16m_level_overview.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/small_out_15p16m_level_overview.png" alt="Outdoor cone at longer range"></a></figure>
+<p>A wider point-cloud view around a cone roughly 15 m from the real sensor.</p>
+<p><small>Team hardware test</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-10-04-mid360-acceptance/README.md">View source</a></p>
+</article>
+<article><h3>Points per cone versus range</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/summary_points_vs_range.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/summary_points_vs_range.png" alt="Points per cone versus range"></a></figure>
+<p>Recorded physical point counts show how cone returns change with distance.</p>
+<p><small>Team hardware test</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-10-04-mid360-acceptance/README.md">View source</a></p>
+</article>
+<article><h3>Cone-hit rate versus range</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/summary_frames_hit_vs_range.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/summary_frames_hit_vs_range.png" alt="Cone-hit rate versus range"></a></figure>
+<p>The team report summarizes how often a cone appears in frames at different distances.</p>
+<p><small>Team hardware test</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-10-04-mid360-acceptance/README.md">View source</a></p>
+</article>
+<article><h3>Daylight effects</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/daylight_penalty.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/daylight_penalty.png" alt="Daylight effects"></a></figure>
+<p>The bench report compares how outdoor light affected cone measurements.</p>
+<p><small>Team hardware test</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-10-04-mid360-acceptance/README.md">View source</a></p>
+</article>
+<article><h3>Frames needed for detection</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/frames_to_detect.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/frames_to_detect.png" alt="Frames needed for detection"></a></figure>
+<p>Bench data summarizes frame counts relevant to seeing a cone.</p>
+<p><small>Team hardware test</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-10-04-mid360-acceptance/README.md">View source</a></p>
+</article>
+<article><h3>LiDAR mounting-height check</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/mount_height.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/mount_height.png" alt="LiDAR mounting-height check"></a></figure>
+<p>A team bench check examines cone returns at different sensor heights.</p>
+<p><small>Team hardware test</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-10-04-mid360-acceptance/README.md">View source</a></p>
+</article>
+<article><h3>Gyro bias and temperature</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/gyro_bias_vs_temp.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/gyro_bias_vs_temp.png" alt="Gyro bias and temperature"></a></figure>
+<p>The hardware acceptance study includes a temperature and gyro-bias check.</p>
+<p><small>Team hardware test</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-10-04-mid360-acceptance/README.md">View source</a></p>
+</article>
+<article><h3>Hardware acceptance-test timeline</h3>
+<figure><a href="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/session_timeline.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/LonghornRacingElectric/lhre/main/autonomy/testing/2026-10-04-mid360-acceptance/figures/session_timeline.png" alt="Hardware acceptance-test timeline"></a></figure>
+<p>The team report shows how the LiDAR test session was structured.</p>
+<p><small>Team hardware test</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/blob/main/autonomy/testing/2026-10-04-mid360-acceptance/README.md">View source</a></p>
+</article>
+<article><h3>Gazebo Mid-360 and Foxglove</h3>
+<p>Koa’s PR adds a vendor-pattern simulated LiDAR source and a Foxglove viewer. The PR and test report document the implementation and simulator outcomes. A driving clip is a remaining asset candidate.</p>
+<p><small>Project source</small></p>
+<p><a href="https://github.com/LonghornRacingElectric/lhre/pull/133">View source</a></p>
+</article>
+<article><h3>Local EKF replay</h3>
+<p>Interactive comparison of estimated paths and jumps in a recorded simulator motion fixture.</p>
+<p><small>Offline simulation replay</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>Joint EKF replay</h3>
+<p>Recorded simulator data comparing direct IMU, LiDAR and GPS fusion with earlier estimators.</p>
+<p><small>Offline simulation replay</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>Output prediction replay</h3>
+<p>Interactive comparisons of raw and predicted estimates, including cases where smoother output worsens accuracy.</p>
+<p><small>Offline simulation replay</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>Autonomy architecture and estimation slides</h3>
+<p>Slides 12 and 16 show the relationships among sensors, state estimation, perception, planning and supervision.</p>
+<p><small>Team presentation</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+</div></section>
+<section id="crazyflie"><h2>Crazyflie vision and flight</h2><p>Powered flight, localization, onboard detection and earlier camera experiments.</p><div class="items">
+<article><h3>Full synchronized flight</h3>
+<figure><video controls playsinline preload="none" aria-label="Full synchronized flight"><source src="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/media/crazyflie-three-angle.mp4" type="video/mp4"></video></figure>
+<p>Three views show takeoff, a 10-second hold at a 40 cm target, heading changes and landing, with the onboard detector overlay.</p>
+<p><small>Powered flight</small></p>
+<p><a href="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/media/crazyflie-three-angle.mp4">Open video</a></p>
+<p><a href="https://github.com/kokoa-beans/crazyflie-vision-pipelines/blob/main/docs/media/README.md">View source</a></p>
+</article>
+<article><h3>Four-turn excerpt</h3>
+<figure><video controls playsinline preload="none" aria-label="Four-turn excerpt"><source src="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/media/yaw-follow.mp4" type="video/mp4"></video></figure>
+<p>The powered flight shows four discrete right turns during hover as the person changes position.</p>
+<p><small>Powered flight</small></p>
+<p><a href="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/media/yaw-follow.mp4">Open video</a></p>
+<p><a href="https://github.com/kokoa-beans/crazyflie-vision-pipelines/blob/main/docs/media/README.md">View source</a></p>
+</article>
+<article><h3>Animated flight preview</h3>
+<figure><a href="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/media/three-angle-preview.gif"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/media/three-angle-preview.gif" alt="Animated flight preview"></a></figure>
+<p>The same four-turn excerpt in GIF form, with the wide, underside and onboard views synchronized.</p>
+<p><small>Powered flight</small></p>
+<p><a href="https://github.com/kokoa-beans/crazyflie-vision-pipelines/blob/main/docs/media/README.md">View source</a></p>
+</article>
+<article><h3>Underside tag at two distances</h3>
+<figure><a href="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/aruco_sweep_camera_views.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/aruco_sweep_camera_views.png" alt="Underside tag at two distances"></a></figure>
+<p>Equal-scale iPhone crops show the same ArUco tag at estimated depths of 31 cm and 73 cm during a hand-carried sweep.</p>
+<p><small>Camera or bench evidence</small></p>
+<p><a href="https://github.com/kokoa-beans/crazyflie-vision-pipelines/blob/main/docs/validation.md">View source</a></p>
+</article>
+<article><h3>Camera and onboard position agreement</h3>
+<figure><a href="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/aruco_position_agreement.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/aruco_position_agreement.png" alt="Camera and onboard position agreement"></a></figure>
+<p>The plotted X, Y and Z estimates agree during the hand-carried sweep. An independent physical reference would be needed to measure absolute accuracy.</p>
+<p><small>Camera or bench evidence</small></p>
+<p><a href="https://github.com/kokoa-beans/crazyflie-vision-pipelines/blob/main/docs/validation.md">View source</a></p>
+</article>
+<article><h3>Stop response timelines</h3>
+<figure><a href="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/aruco_stop_checks.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/aruco_stop_checks.png" alt="Stop response timelines"></a></figure>
+<p>Bench telemetry shows observed motor-output and supervisor-lock timing for manual stop, tracking-loss cutoff and watchdog timeout.</p>
+<p><small>Camera or bench evidence</small></p>
+<p><a href="https://github.com/kokoa-beans/crazyflie-vision-pipelines/blob/main/docs/validation.md">View source</a></p>
+</article>
+<article><h3>Detector speed and usable poses</h3>
+<figure><a href="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/aruco_detector_replay.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/aruco_detector_replay.png" alt="Detector speed and usable poses"></a></figure>
+<p>Paired offline replays show per-image processing time and geometry-screened frame acceptance on the same camera images.</p>
+<p><small>Camera or bench evidence</small></p>
+<p><a href="https://github.com/kokoa-beans/crazyflie-vision-pipelines/blob/main/docs/validation.md">View source</a></p>
+</article>
+<article><h3>Onboard AI-Deck measurements</h3>
+<figure><a href="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/aideck_measurements.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/aideck_measurements.png" alt="Onboard AI-Deck measurements"></a></figure>
+<p>Fixed-input inference across cold boots and stationary-camera timing results from the GAP8.</p>
+<p><small>Camera or bench evidence</small></p>
+<p><a href="https://github.com/kokoa-beans/crazyflie-vision-pipelines/blob/main/docs/validation.md">View source</a></p>
+</article>
+<article><h3>ArUco pose availability</h3>
+<figure><a href="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/aruco_availability.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/aruco_availability.png" alt="ArUco pose availability"></a></figure>
+<p>Detection and pose availability for the documented camera study.</p>
+<p><small>Camera or bench evidence</small></p>
+<p><a href="https://github.com/kokoa-beans/crazyflie-vision-pipelines/blob/main/docs/validation.md">View source</a></p>
+</article>
+<article><h3>ArUco corner refinement</h3>
+<figure><a href="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/corner_refinement.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/corner_refinement.png" alt="ArUco corner refinement"></a></figure>
+<p>Comparison of the tested approaches to fitting tag corners before pose estimation.</p>
+<p><small>Camera or bench evidence</small></p>
+<p><a href="https://github.com/kokoa-beans/crazyflie-vision-pipelines/blob/main/docs/validation.md">View source</a></p>
+</article>
+<article><h3>Medium-motion camera replay</h3>
+<figure><a href="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/medium_motion_20261116.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/docs/figures/medium_motion_20261116.png" alt="Medium-motion camera replay"></a></figure>
+<p>Detection and geometry-screened XYZ availability for recorded motion clips.</p>
+<p><small>Camera or bench evidence</small></p>
+<p><a href="https://github.com/kokoa-beans/crazyflie-vision-pipelines/blob/main/docs/validation.md">View source</a></p>
+</article>
+<article><h3>Camera calibration checkerboard</h3>
+<figure><a href="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/aruco-positioning/assets/camera_calibration_v1/checkerboard-9x6.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/aruco-positioning/assets/camera_calibration_v1/checkerboard-9x6.png" alt="Camera calibration checkerboard"></a></figure>
+<p>The calibration target used in the camera positioning workflow.</p>
+<p><a href="https://github.com/kokoa-beans/crazyflie-vision-pipelines/tree/main/aruco-positioning">View source</a></p>
+</article>
+<article><h3>Underside marker artwork</h3>
+<figure><a href="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/aruco-positioning/assets/webcam_marker_v1/aruco_4x4_50_id1.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/kokoa-beans/crazyflie-vision-pipelines/main/aruco-positioning/assets/webcam_marker_v1/aruco_4x4_50_id1.png" alt="Underside marker artwork"></a></figure>
+<p>ArUco ID 1 used as the target for the camera pose pipeline.</p>
+<p><a href="https://github.com/kokoa-beans/crazyflie-vision-pipelines/tree/main/aruco-positioning">View source</a></p>
+</article>
+<article><h3>Wide flight camera</h3>
+<p>The uncomposited overview may be useful if a single-camera cut is easier to read.</p>
+<p><small>Powered flight</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>calibration corner diagnostic 1012</h3>
+<p>Marker corner or crop inspection. A diagnostic visual for examining the marker image and fitted corners.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>calibration corner diagnostic 2327</h3>
+<p>Marker corner or crop inspection. A diagnostic visual for examining the marker image and fitted corners.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>calibration corner diagnostic 93</h3>
+<p>Marker corner or crop inspection. A diagnostic visual for examining the marker image and fitted corners.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>corner probe 20261113</h3>
+<p>Marker corner or crop inspection. A diagnostic visual for examining the marker image and fitted corners.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>corner probe 20261113 v2</h3>
+<p>Marker corner or crop inspection. A diagnostic visual for examining the marker image and fitted corners.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>distance 20261113 011746 close contact sheet</h3>
+<p>Camera contact sheet. Selected frames from an iPhone camera, calibration or distance test. These are camera diagnostics.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>distance 20261113 011746 close diagnostics</h3>
+<figure><a href="media/crazyflie-distance_20261113_011746_close_diagnostics.jpg"><img loading="lazy" decoding="async" src="media/crazyflie-distance_20261113_011746_close_diagnostics.jpg" alt="distance 20261113 011746 close diagnostics"></a></figure>
+<p>Camera or distance diagnostics. Plots from the offline camera and tag-distance investigation. The plots describe the recorded run.</p>
+<p><small>Offline camera review</small></p>
+</article>
+<article><h3>distance 20261113 011746 comparison</h3>
+<figure><a href="media/crazyflie-distance_20261113_011746_comparison.jpg"><img loading="lazy" decoding="async" src="media/crazyflie-distance_20261113_011746_comparison.jpg" alt="distance 20261113 011746 comparison"></a></figure>
+<p>Camera or distance diagnostics. Plots from the offline camera and tag-distance investigation. The plots describe the recorded run.</p>
+<p><small>Offline camera review</small></p>
+</article>
+<article><h3>distance 20261113 011746 far contact sheet</h3>
+<p>Camera contact sheet. Selected frames from an iPhone camera, calibration or distance test. These are camera diagnostics.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>distance 20261113 011746 far diagnostics</h3>
+<figure><a href="media/crazyflie-distance_20261113_011746_far_diagnostics.jpg"><img loading="lazy" decoding="async" src="media/crazyflie-distance_20261113_011746_far_diagnostics.jpg" alt="distance 20261113 011746 far diagnostics"></a></figure>
+<p>Camera or distance diagnostics. Plots from the offline camera and tag-distance investigation. The plots describe the recorded run.</p>
+<p><small>Offline camera review</small></p>
+</article>
+<article><h3>distance 20261113 011746 medium contact sheet</h3>
+<p>Camera contact sheet. Selected frames from an iPhone camera, calibration or distance test. These are camera diagnostics.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>distance 20261113 011746 medium diagnostics</h3>
+<figure><a href="media/crazyflie-distance_20261113_011746_medium_diagnostics.jpg"><img loading="lazy" decoding="async" src="media/crazyflie-distance_20261113_011746_medium_diagnostics.jpg" alt="distance 20261113 011746 medium diagnostics"></a></figure>
+<p>Camera or distance diagnostics. Plots from the offline camera and tag-distance investigation. The plots describe the recorded run.</p>
+<p><small>Offline camera review</small></p>
+</article>
+<article><h3>iphone calibration 20261111 015359 contact sheet</h3>
+<p>Camera contact sheet. Selected frames from an iPhone camera, calibration or distance test. These are camera diagnostics.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>iphone pose 20261111 221049 contact sheet</h3>
+<p>Camera contact sheet. Selected frames from an iPhone camera, calibration or distance test. These are camera diagnostics.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>iphone pose 20261111 221049 diagnostics</h3>
+<figure><a href="media/crazyflie-iphone_pose_20261111_221049_diagnostics.jpg"><img loading="lazy" decoding="async" src="media/crazyflie-iphone_pose_20261111_221049_diagnostics.jpg" alt="iphone pose 20261111 221049 diagnostics"></a></figure>
+<p>Camera or distance diagnostics. Plots from the offline camera and tag-distance investigation. The plots describe the recorded run.</p>
+<p><small>Offline camera review</small></p>
+</article>
+<article><h3>iphone pose latest 20261113 004808 contact sheet</h3>
+<p>Camera contact sheet. Selected frames from an iPhone camera, calibration or distance test. These are camera diagnostics.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>iphone pose latest 20261113 004808 diagnostics</h3>
+<figure><a href="media/crazyflie-iphone_pose_latest_20261113_004808_diagnostics.jpg"><img loading="lazy" decoding="async" src="media/crazyflie-iphone_pose_latest_20261113_004808_diagnostics.jpg" alt="iphone pose latest 20261113 004808 diagnostics"></a></figure>
+<p>Camera or distance diagnostics. Plots from the offline camera and tag-distance investigation. The plots describe the recorded run.</p>
+<p><small>Offline camera review</small></p>
+</article>
+<article><h3>iphone pose latest 20261113 004808 v2 contact sheet</h3>
+<p>Camera contact sheet. Selected frames from an iPhone camera, calibration or distance test. These are camera diagnostics.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>iphone pose latest 20261113 004808 v2 diagnostics</h3>
+<figure><a href="media/crazyflie-iphone_pose_latest_20261113_004808_v2_diagnostics.jpg"><img loading="lazy" decoding="async" src="media/crazyflie-iphone_pose_latest_20261113_004808_v2_diagnostics.jpg" alt="iphone pose latest 20261113 004808 v2 diagnostics"></a></figure>
+<p>Camera or distance diagnostics. Plots from the offline camera and tag-distance investigation. The plots describe the recorded run.</p>
+<p><small>Offline camera review</small></p>
+</article>
+<article><h3>iphone usb marker 20261111 004820 contact sheet</h3>
+<p>Camera contact sheet. Selected frames from an iPhone camera, calibration or distance test. These are camera diagnostics.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>iphone usb marker 20261111 004820 crops</h3>
+<p>Marker corner or crop inspection. A diagnostic visual for examining the marker image and fitted corners.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>iphone usb marker 20261111 010324 contact sheet</h3>
+<p>Camera contact sheet. Selected frames from an iPhone camera, calibration or distance test. These are camera diagnostics.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>iphone usb marker 20261111 012012 contact sheet</h3>
+<p>Camera contact sheet. Selected frames from an iPhone camera, calibration or distance test. These are camera diagnostics.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>iphone usb marker 20261111 012012 crops</h3>
+<p>Marker corner or crop inspection. A diagnostic visual for examining the marker image and fitted corners.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>pose quality example ambiguous no anchor</h3>
+<p>Pose quality example. A saved example from the offline pose screening investigation.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>pose quality example continuity only</h3>
+<p>Pose quality example. A saved example from the offline pose screening investigation.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>pose quality example unambiguous image</h3>
+<p>Pose quality example. A saved example from the offline pose screening investigation.</p>
+<p><small>Offline camera review</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>synthetic pose preview</h3>
+<figure><a href="media/crazyflie-synthetic_pose_preview.jpg"><img loading="lazy" decoding="async" src="media/crazyflie-synthetic_pose_preview.jpg" alt="synthetic pose preview"></a></figure>
+<p>Synthetic pose preview. A rendered test case for offline pose validation.</p>
+<p><small>Offline camera review</small></p>
+</article>
+</div></section>
+<section id="logic"><h2>Logic Gate Simulator</h2><p>Interactive C++ and Qt circuit simulation.</p><div class="items">
+<article><h3>Building a D-latch</h3>
+<figure><video controls playsinline preload="none" poster="media/logic-demo-poster.jpg" aria-label="Building a D-latch"><source src="media/logic-demo.mp4" type="video/mp4"></video></figure>
+<p>Screen recording of constructing a D-latch in the interactive simulator. The circuit and the application are both visible.</p>
+<p><small>Screen recording</small></p>
+<p><a href="media/logic-demo.mp4">Open video</a></p>
+<p><a href="https://github.com/kokoa-beans/LogicGateSim">View source</a></p>
+</article>
+</div></section>
+<section id="particles"><h2>ParticleSim</h2><p>C++ and OpenGL particle simulation.</p><div class="items">
+<article><h3>Particle simulation demo</h3>
+<figure><video controls playsinline preload="none" poster="media/particles-demo-poster.jpg" aria-label="Particle simulation demo"><source src="media/particles-demo.mp4" type="video/mp4"></video></figure>
+<p>Screen recording of the particle simulator in motion. The README describes 100,000 particles as a project goal.</p>
+<p><small>Screen recording</small></p>
+<p><a href="media/particles-demo.mp4">Open video</a></p>
+<p><a href="https://github.com/kokoa-beans/particleSim">View source</a></p>
+</article>
+</div></section>
+<section id="awards"><h2>Competitive programming and honors</h2><p>Team results, contest photos and record excerpts.</p><div class="items">
+<article><h3>2026 UIL 6A Computer Science state championship</h3>
+<p>Koa and the Cypress Woods team won the state team title. The district story includes a photo of the four team members.</p>
+<p><small>School district photo and coverage</small></p>
+<p><a href="https://cysprings.cfisd.net/cysprings-post-details/~board/2025-2026-cfisd-district-news/post/cypress-woods-cypress-springs-students-win-uil-academic-state-titles">View source</a></p>
+</article>
+<article><h3>2026 UIL Region II Computer Science championship</h3>
+<p>The district article includes a photo of the first-place Computer Science team and its coaches.</p>
+<p><small>School district photo and coverage</small></p>
+<p><a href="https://www.cfisd.net/cfisd-news-details/~board/2025-2026-cfisd-district-news/post/cypress-woods-hs-wins-uil-region-ii-academic-meet">View source</a></p>
+</article>
+<article><h3>2025 UIL 6A Computer Science state runner-up</h3>
+<p>The district article includes a team photo from the second-place state finish.</p>
+<p><small>School district photo and coverage</small></p>
+<p><a href="https://cywoods.cfisd.net/cywoods-post-details/~board/2024-2025-cfisd-district-news/post/bridgeland-cypress-woods-students-win-uil-academic-state-titles">View source</a></p>
+</article>
+<article><h3>2026 Lockheed Martin Code Quest</h3>
+<p>Cypress Woods placed first at the Houston site. The district article includes photos of the team and trophy.</p>
+<p><small>School district photo and coverage</small></p>
+<p><a href="https://www.cfisd.net/cfisd-news-details/~board/2025-2026-cfisd-district-news/post/cypress-woods-hs-computer-science-team-wins-lockheed-martin-code-quest">View source</a></p>
+</article>
+<article><h3>2026 HPE CodeWars</h3>
+<p>Third place is listed on Koa’s résumé. An attributable team photo or official result is a remaining asset candidate.</p>
+<p><small>Résumé entry</small></p>
+</article>
+<article><h3>UIL 6A District 16 Computer Science 1st Place 2025</h3>
+<figure><a href="media/award-uil_6a_district16_computer_science_1st_place_2025.jpg"><img loading="lazy" decoding="async" src="media/award-uil_6a_district16_computer_science_1st_place_2025.jpg" alt="UIL 6A District 16 Computer Science 1st Place 2025"></a></figure>
+<p>Medal photo cropped from the archived award record. The full record links to the original SpeechWire posting.</p>
+<p><small>Medal photo and results record</small></p>
+</article>
+<article><h3>UIL 6A District 16 Science 1st Place 2025</h3>
+<figure><a href="media/award-uil_6a_district16_science_1st_place_2025.jpg"><img loading="lazy" decoding="async" src="media/award-uil_6a_district16_science_1st_place_2025.jpg" alt="UIL 6A District 16 Science 1st Place 2025"></a></figure>
+<p>Medal photo cropped from the archived award record. The full record links to the original SpeechWire posting.</p>
+<p><small>Medal photo and results record</small></p>
+</article>
+<article><h3>UIL 6A District 16 Science ChemTopScorer 2025</h3>
+<figure><a href="media/award-uil_6a_district16_science_chemtopscorer_2025.jpg"><img loading="lazy" decoding="async" src="media/award-uil_6a_district16_science_chemtopscorer_2025.jpg" alt="UIL 6A District 16 Science ChemTopScorer 2025"></a></figure>
+<p>Medal photo cropped from the archived award record. The full record links to the original SpeechWire posting.</p>
+<p><small>Medal photo and results record</small></p>
+</article>
+<article><h3>UIL 6A Region II Computer Science 1st Place 2025</h3>
+<figure><a href="media/award-uil_6a_region2_computer_science_1st_place_2025.jpg"><img loading="lazy" decoding="async" src="media/award-uil_6a_region2_computer_science_1st_place_2025.jpg" alt="UIL 6A Region II Computer Science 1st Place 2025"></a></figure>
+<p>Medal photo cropped from the archived award record. The full record links to the original SpeechWire posting.</p>
+<p><small>Medal photo and results record</small></p>
+</article>
+<article><h3>UIL 6A Region II Science 2nd Place 2025</h3>
+<p>The archived 2025 regional science result records the team placement.</p>
+<p><small>Results record</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>UIL 6A State Computer Science 2nd Place 2025</h3>
+<figure><a href="media/award-uil_6a_state_computer_science_2nd_place_2025.jpg"><img loading="lazy" decoding="async" src="media/award-uil_6a_state_computer_science_2nd_place_2025.jpg" alt="UIL 6A State Computer Science 2nd Place 2025"></a></figure>
+<p>Medal photo cropped from the archived award record. The full record links to the original SpeechWire posting.</p>
+<p><small>Medal photo and results record</small></p>
+</article>
+</div></section>
+<section id="hpe"><h2>HPE power-supply diagnostics</h2><p>Embedded anomaly detection and waveform analysis.</p><div class="items">
+<article><h3>Current-sensing and waveform workflow</h3>
+<p>A Hall-effect sensor and STM32H563 firmware captured power-supply current waveforms. The host tooling reviewed waveforms and derived features such as RMS, crest factor and total harmonic distortion. An Isolation Forest flagged unusual behavior. A cleared waveform, workstation GUI capture or hardware photo is a remaining asset candidate.</p>
+<p><small>Project context</small></p>
+</article>
+</div></section>
+<section id="views"><h2>Editable Views and coding-agent evaluations</h2><p>Developer tools and experiments using the Logic Gate Simulator.</p><div class="items">
+<article><h3>Source-backed feature table</h3>
+<p>The prototype projects source definitions into editable feature tables and checks changes before applying them. The demo material shows how a view row maps back to source.</p>
+<figure><table><caption>Paused order fixture</caption><thead><tr><th>Storage</th><th>API v1</th><th>API v2</th><th>Label</th><th>Eligible</th></tr></thead><tbody><tr><td>3</td><td>pending</td><td>paused</td><td>Paused</td><td>false</td></tr></tbody></table></figure>
+<p><small>Prototype documentation</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>Qt gate-label pilot</h3>
+<p>The pilot connects editable labels to the existing simulator and tracks the displayed label separately from the semantic gate identity.</p>
+<p><small>Prototype documentation</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>Portable circuit migration evaluation</h3>
+<p>A paired coding-agent task compares two implementation styles. Starter, reference and wrong-pin-order controls tested whether the rubric caught the intended behavior.</p>
+<p><small>Evaluation protocol</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>Half-adder evaluation</h3>
+<p>Earlier paired task used to explore the evaluation setup. Both runs reached the rubric ceiling in that trial.</p>
+<p><small>Evaluation protocol</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+</div></section>
+<section id="other"><h2>Other project candidates</h2><p>Additional work and remaining visual candidates.</p><div class="items">
+<article><h3>UIL results scraper</h3>
+<p>The Rust tool extracts individual and team results from UIL postings and displays tables. Listed as a candidate pending confirmation of Koa’s role.</p>
+<p><small>Project documentation</small></p>
+<p><a href="https://github.com/Aztro-dev/UIL-Scraper">View source</a></p>
+</article>
+<article><h3>Stock prediction experiment</h3>
+<p>A local AAPL model plot from the StockMarket workspace. This is an experimental output and does not establish forecasting performance.</p>
+<p><small>Local experiment</small></p>
+<p><small>Asset in the local review copy</small></p>
+</article>
+<article><h3>Infinitaz SEO reporting</h3>
+<p>WordPress reporting workflow with selectable model providers, scheduled queue processing, PDFs and ranking history. A cleared output or admin view would document the work.</p>
+<p><small>Project context</small></p>
+</article>
+</div></section>
+</main></body></html>
